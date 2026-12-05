@@ -1,0 +1,1673 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2026 අ.පො.ස. (උසස් පෙළ) - සන්නිවේදනය හා මාධ්‍ය අධ්‍යයනය I (MCQ Quiz)</title>
+
+  <!-- Google Fonts: Noto Sans Sinhala & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Sinhala:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <script>
+    tailwind.config = {
+      darkMode: 'media',
+      theme: {
+        extend: {
+          fontFamily: {
+            sinhala: ['"Noto Sans Sinhala"', '"Nirmala UI"', '"Sinhala Sangam MN"', 'sans-serif'],
+            sans: ['"Noto Sans Sinhala"', '"Inter"', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#eef2ff',
+              100: '#e0e7ff',
+              500: '#4f46e5',
+              600: '#4338ca',
+              700: '#3730a3',
+              800: '#312e81',
+              900: '#1e1b4b',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      font-family: 'Noto Sans Sinhala', 'Inter', sans-serif;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    /* Smooth custom scrollbar for question navigator strip */
+    .nav-scroll::-webkit-scrollbar {
+      height: 6px;
+      width: 6px;
+    }
+    .nav-scroll::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .nav-scroll::-webkit-scrollbar-thumb {
+      background: rgba(148, 163, 184, 0.45);
+      border-radius: 9999px;
+    }
+    .nav-scroll::-webkit-scrollbar-thumb:hover {
+      background: rgba(100, 116, 139, 0.65);
+    }
+
+    /* Option card subtle transition */
+    .option-card {
+      transition: transform 0.14s ease, background-color 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+    .option-card:active {
+      transform: scale(0.992);
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 flex flex-col selection:bg-indigo-500/20 selection:text-indigo-700 dark:selection:text-indigo-200">
+
+  <!-- Top Sticky Exam Header -->
+  <header class="sticky top-0 z-30 bg-white/95 dark:bg-slate-900/95 backdrop-blur border-b border-slate-200 dark:border-slate-800 shadow-sm">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+        <!-- Exam Title & Code -->
+        <div class="min-w-0">
+          <div class="flex flex-wrap items-center gap-2 text-xs font-semibold text-indigo-700 dark:text-indigo-300">
+            <span class="px-2.5 py-0.5 rounded-full bg-indigo-50 dark:bg-indigo-950 border border-indigo-200 dark:border-indigo-800">
+              AL/2026/29/S-I
+            </span>
+            <span class="text-slate-500 dark:text-slate-400">කාලය: පැය දෙකයි (120 min)</span>
+          </div>
+          <h1 class="text-base sm:text-lg md:text-xl font-bold text-slate-900 dark:text-white leading-snug mt-1">
+            අ.පො.ස. (උසස් පෙළ) විභාගය, 2026 - සන්නිවේදනය හා මාධ්‍ය අධ්‍යයනය I
+          </h1>
+        </div>
+
+        <!-- Live Stats & Timer Controls -->
+        <div class="flex flex-wrap items-center justify-between sm:justify-end gap-2 sm:gap-3">
+          <!-- Answered Counter Badge -->
+          <div class="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm">
+            <span class="text-slate-600 dark:text-slate-300 font-medium">පිළිතුරු දුන් ප්‍රශ්න:</span>
+            <span id="answeredCountBadge" class="font-bold text-indigo-600 dark:text-indigo-400 tabular-nums">0 / 50</span>
+          </div>
+
+          <!-- Countdown Timer & Controls -->
+          <div class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-amber-50/90 dark:bg-amber-950/50 border border-amber-200 dark:border-amber-800/70">
+            <svg class="w-4 h-4 text-amber-600 dark:text-amber-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6l4 2m6-2a10 10 0 11-20 0 10 10 0 0120 0z" />
+            </svg>
+            <span id="timerDisplay" class="font-mono text-sm font-bold text-amber-900 dark:text-amber-200 tabular-nums px-1">
+              120:00
+            </span>
+            <button
+              id="timerToggleBtn"
+              type="button"
+              title="කාල ගණකය ආරම්භ කරන්න / විරාම කරන්න"
+              class="px-2 py-1 rounded-lg text-xs font-semibold bg-amber-600 hover:bg-amber-700 text-white transition cursor-pointer"
+            >
+              ආරම්භ
+            </button>
+            <button
+              id="timerResetBtn"
+              type="button"
+              title="කාල ගණකය යළි සකසන්න (120:00)"
+              class="px-2 py-1 rounded-lg text-xs font-semibold bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-amber-300 dark:border-amber-700 transition cursor-pointer"
+            >
+              Reset
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Progress Bar -->
+      <div class="mt-2.5 w-full h-1.5 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden">
+        <div id="progressBarFill" class="h-full bg-indigo-600 dark:bg-indigo-500 transition-all duration-300 rounded-full" style="width: 0%;"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-5 space-y-5">
+
+    <!-- Status / Info Banner (for save notices, timer warnings, confirmation prompts) -->
+    <div id="statusBanner" class="hidden rounded-2xl border px-4 py-3 text-sm flex items-start sm:items-center justify-between gap-3 transition-all">
+      <div id="statusBannerText" class="font-medium leading-relaxed"></div>
+      <button
+        id="statusBannerClose"
+        type="button"
+        class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-black/5 dark:bg-white/10 hover:bg-black/10 dark:hover:bg-white/15 shrink-0 cursor-pointer"
+      >
+        වසන්න
+      </button>
+    </div>
+
+    <!-- QUIZ ACTIVE VIEW -->
+    <div id="quizActiveView" class="space-y-5">
+
+      <!-- Question Navigator Strip / Grid Card -->
+      <section aria-label="ප්‍රශ්න සංචාලනය" class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-3">
+          <div class="flex items-center gap-2">
+            <h2 class="text-sm font-bold text-slate-800 dark:text-slate-200">
+              ප්‍රශ්න අංක (1 – 50)
+            </h2>
+            <span id="saveIndicator" class="text-xs text-emerald-700 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800/70 px-2 py-0.5 rounded-full">
+              ස්වයංක්‍රීයව සුරැකේ
+            </span>
+          </div>
+
+          <!-- Legend -->
+          <div class="flex flex-wrap items-center gap-3 text-xs text-slate-600 dark:text-slate-400">
+            <span class="inline-flex items-center gap-1.5">
+              <span class="w-3.5 h-3.5 rounded-md bg-indigo-600 inline-block"></span>
+              වත්මන් ප්‍රශ්නය
+            </span>
+            <span class="inline-flex items-center gap-1.5">
+              <span class="w-3.5 h-3.5 rounded-md bg-emerald-100 dark:bg-emerald-900/60 border border-emerald-500 inline-block"></span>
+              පිළිතුරු දුන්
+            </span>
+            <span class="inline-flex items-center gap-1.5">
+              <span class="w-3.5 h-3.5 rounded-md bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 inline-block"></span>
+              පිළිතුරු නොදුන්
+            </span>
+          </div>
+        </div>
+
+        <!-- Navigator Grid (Compact responsive grid) -->
+        <div id="questionNavGrid" class="grid grid-cols-10 sm:grid-cols-15 md:grid-cols-25 gap-1.5 sm:gap-2">
+          <!-- Populated dynamically via JS -->
+        </div>
+      </section>
+
+      <!-- Single Question Focus Card -->
+      <section id="questionCard" aria-live="polite" class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-7 shadow-sm">
+        <!-- Question Top Meta -->
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-5 border-b border-slate-100 dark:border-slate-800">
+          <div class="flex items-center gap-2.5">
+            <span id="currentQBadge" class="inline-flex items-center justify-center px-3 py-1 rounded-xl text-sm font-bold bg-indigo-600 text-white">
+              ප්‍රශ්නය 1
+            </span>
+            <span id="currentQStatusTag" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
+              පිළිතුරු තෝරා නැත
+            </span>
+          </div>
+          <span class="text-xs text-slate-500 dark:text-slate-400">
+            නිවැරදි හෝ ඉතාමත් ගැළපෙන පිළිතුර (1) – (5) තෝරන්න
+          </span>
+        </div>
+
+        <!-- Question Stem -->
+        <div id="questionStem" class="text-base sm:text-lg font-semibold text-slate-900 dark:text-white leading-relaxed mb-4">
+          <!-- Question stem injected here -->
+        </div>
+
+        <!-- Optional Sub-statements (A, B, C...) -->
+        <div id="questionStatements" class="hidden mb-5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/80 p-4 space-y-2 text-sm sm:text-base text-slate-800 dark:text-slate-200">
+          <!-- Sub-statements injected here -->
+        </div>
+
+        <!-- Optional Table (for Q45, Q50) -->
+        <div id="questionTableWrap" class="hidden mb-5 overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-700">
+          <!-- Table injected here -->
+        </div>
+
+        <!-- Optional Follow-up Prompt after statements/table -->
+        <div id="questionFollowup" class="hidden text-base font-semibold text-slate-900 dark:text-white leading-relaxed mb-4">
+          <!-- Follow-up text injected here -->
+        </div>
+
+        <!-- Options List (1 to 5) -->
+        <div id="optionsContainer" class="space-y-2.5 mt-4">
+          <!-- Option buttons injected here -->
+        </div>
+
+        <!-- Question Action Toolbar -->
+        <div class="mt-7 pt-5 border-t border-slate-100 dark:border-slate-800 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+          <!-- Left: Clear Selection -->
+          <div>
+            <button
+              id="clearSelectionBtn"
+              type="button"
+              class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold text-rose-700 dark:text-rose-300 bg-rose-50 hover:bg-rose-100 dark:bg-rose-950/50 dark:hover:bg-rose-950/80 border border-rose-200 dark:border-rose-800/70 transition cursor-pointer disabled:opacity-40 disabled:pointer-events-none"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+              </svg>
+              තේරීම ඉවත් කරන්න
+            </button>
+          </div>
+
+          <!-- Right: Previous / Next / Submit -->
+          <div class="flex flex-wrap items-center justify-end gap-2.5">
+            <button
+              id="prevBtn"
+              type="button"
+              class="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl text-sm font-semibold bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-100 border border-slate-200 dark:border-slate-700 transition cursor-pointer disabled:opacity-40 disabled:pointer-events-none"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+              </svg>
+              පෙර ප්‍රශ්නය
+            </button>
+
+            <button
+              id="nextBtn"
+              type="button"
+              class="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl text-sm font-semibold bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-100 border border-slate-200 dark:border-slate-700 transition cursor-pointer disabled:opacity-40 disabled:pointer-events-none"
+            >
+              ඊළඟ ප්‍රශ්නය
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+              </svg>
+            </button>
+
+            <button
+              id="submitQuizBtn"
+              type="button"
+              class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl text-sm font-bold bg-indigo-600 hover:bg-indigo-700 text-white shadow-sm shadow-indigo-600/20 transition cursor-pointer"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+              ප්‍රශ්න පත්‍රය අවසන් කරන්න (Submit)
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Subtle Keyboard Shortcut Hint -->
+      <p class="text-xs text-center text-slate-500 dark:text-slate-400">
+        උපදෙස්: 1–5 යතුරු මගින් පිළිතුරු තේරීමට හෝ ← / → ඊතල යතුරු මගින් ප්‍රශ්න අතර ගමන් කිරීමට හැකිය.
+      </p>
+    </div>
+
+    <!-- SUBMISSION & REVIEW VIEW -->
+    <div id="reviewView" class="hidden space-y-6">
+
+      <!-- Important Notice: No Official Marking Scheme in PDF -->
+      <div class="rounded-2xl bg-amber-50 dark:bg-amber-950/50 border border-amber-300 dark:border-amber-800 p-4 sm:p-5 text-amber-950 dark:text-amber-100">
+        <div class="flex items-start gap-3">
+          <svg class="w-6 h-6 text-amber-600 dark:text-amber-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+          <div class="space-y-1 text-sm leading-relaxed">
+            <p class="font-bold text-amber-900 dark:text-amber-200">
+              සැලකිය යුතුයි: නිල පිළිතුරු පත්‍රයක් (Marking Scheme) මෙම PDF ප්‍රශ්න පත්‍රයේ අන්තර්ගත නොවේ.
+            </p>
+            <p>
+              මෙය පසුගිය විභාග ප්‍රශ්න පත්‍රයක මූලික පිටපතක් වන බැවින් ස්වයංක්‍රීය ලකුණු ගණනය කිරීමක් සිදු නොකෙරේ. ඔබ තෝරාගත් සියලුම පිළිතුරු පහත සමාලෝචන ලැයිස්තුවෙන් පරීක්ෂා කර ස්වයං ඇගයීමක් (Self-Check) සිදු කළ හැකිය.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Summary Stats Card -->
+      <section class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-7 shadow-sm">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 pb-6 border-b border-slate-100 dark:border-slate-800">
+          <div>
+            <span class="text-xs font-semibold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">
+              ප්‍රශ්න පත්‍ර සාරාංශය (Submission Summary)
+            </span>
+            <h2 class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white mt-1">
+              ඔබගේ පිළිතුරු සමාලෝචනය
+            </h2>
+          </div>
+          <div class="flex flex-wrap items-center gap-2.5">
+            <button
+              id="backToQuizBtn"
+              type="button"
+              class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-100 border border-slate-200 dark:border-slate-700 transition cursor-pointer"
+            >
+              පිළිතුරු වෙනස් කරන්න
+            </button>
+            <button
+              id="retakeQuizBtn"
+              type="button"
+              class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl text-sm font-bold bg-indigo-600 hover:bg-indigo-700 text-white shadow-sm transition cursor-pointer"
+            >
+              නැවත මුල සිට ආරම්භ කරන්න (Restart)
+            </button>
+          </div>
+        </div>
+
+        <!-- 4 Summary Metric Boxes -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5 mt-6">
+          <div class="rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700 p-4">
+            <p class="text-xs font-medium text-slate-500 dark:text-slate-400">මුළු ප්‍රශ්න ගණන</p>
+            <p class="text-2xl font-bold text-slate-900 dark:text-white mt-1 tabular-nums">50</p>
+          </div>
+          <div class="rounded-2xl bg-emerald-50/70 dark:bg-emerald-950/40 border border-emerald-200/80 dark:border-emerald-800/70 p-4">
+            <p class="text-xs font-medium text-emerald-700 dark:text-emerald-300">පිළිතුරු දුන් ප්‍රශ්න</p>
+            <p id="summaryAnswered" class="text-2xl font-bold text-emerald-700 dark:text-emerald-400 mt-1 tabular-nums">0</p>
+          </div>
+          <div class="rounded-2xl bg-rose-50/70 dark:bg-rose-950/40 border border-rose-200/80 dark:border-rose-800/70 p-4">
+            <p class="text-xs font-medium text-rose-700 dark:text-rose-300">පිළිතුරු නොදුන් ප්‍රශ්න</p>
+            <p id="summaryUnanswered" class="text-2xl font-bold text-rose-700 dark:text-rose-400 mt-1 tabular-nums">50</p>
+          </div>
+          <div class="rounded-2xl bg-indigo-50/70 dark:bg-indigo-950/40 border border-indigo-200/80 dark:border-indigo-800/70 p-4">
+            <p class="text-xs font-medium text-indigo-700 dark:text-indigo-300">පිළිතුරු සැපයූ ප්‍රතිශතය</p>
+            <p id="summaryCompletionPct" class="text-2xl font-bold text-indigo-700 dark:text-indigo-400 mt-1 tabular-nums">0%</p>
+            <p id="summaryScoreNote" class="text-xs text-slate-600 dark:text-slate-400 mt-1">
+              ලකුණු / ප්‍රතිශතය: නිල පිළිතුරු පත්‍රයක් නොමැත
+            </p>
+          </div>
+        </div>
+
+        <!-- Filter Tabs for Review List -->
+        <div class="mt-6 pt-5 border-t border-slate-100 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3">
+          <h3 class="text-base font-bold text-slate-800 dark:text-slate-200">
+            සියලුම ප්‍රශ්න හා තෝරාගත් පිළිතුරු (1 – 50)
+          </h3>
+          <div class="inline-flex rounded-xl bg-slate-100 dark:bg-slate-800 p-1 border border-slate-200 dark:border-slate-700">
+            <button data-filter="all" type="button" class="review-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-xs cursor-pointer">
+              සියල්ල (50)
+            </button>
+            <button data-filter="answered" type="button" class="review-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white cursor-pointer">
+              පිළිතුරු දුන්
+            </button>
+            <button data-filter="unanswered" type="button" class="review-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white cursor-pointer">
+              පිළිතුරු නොදුන්
+            </button>
+          </div>
+        </div>
+
+        <!-- Review Questions List -->
+        <div id="reviewListContainer" class="mt-4 space-y-4">
+          <!-- Populated dynamically via JS -->
+        </div>
+      </section>
+    </div>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 py-4 px-4 text-center text-xs text-slate-500 dark:text-slate-400">
+    2026 අ.පො.ස. (උසස් පෙළ) සන්නිවේදනය හා මාධ්‍ය අධ්‍යයනය I – ස්වයං අභ්‍යාස ප්‍රශ්න පත්‍රය (ප්‍රශ්න 1 – 50)
+  </footer>
+
+  <!-- Confirm Reset / Submit Modal -->
+  <div id="confirmModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/60 backdrop-blur-xs p-4">
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl max-w-md w-full p-6 shadow-xl space-y-4">
+      <h3 id="modalTitle" class="text-lg font-bold text-slate-900 dark:text-white">තහවුරු කරන්න</h3>
+      <p id="modalMessage" class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed"></p>
+      <div class="flex items-center justify-end gap-2.5 pt-2">
+        <button id="modalCancelBtn" type="button" class="px-4 py-2 rounded-xl text-sm font-semibold bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 cursor-pointer">
+          අවලංගු කරන්න
+        </button>
+        <button id="modalConfirmBtn" type="button" class="px-4 py-2 rounded-xl text-sm font-bold bg-indigo-600 hover:bg-indigo-700 text-white cursor-pointer">
+          තහවුරු කරන්න
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /**
+     * 2026 G.C.E. Advanced Level - Communication and Media Studies I (29/S-I)
+     * Complete 50 Multiple Choice Questions extracted from the Sinhala medium past paper PDF.
+     */
+    const QUESTIONS = [
+      {
+        num: 1,
+        stem: "ඇස හා කන අයත්වන සන්නිවේදන මූලිකාංගය වන්නේ,",
+        options: [
+          "ග්‍රාහකයායි.",
+          "ආකේතකරණයයි.",
+          "නාලිකාවයි.",
+          "සන්නිවේදකයායි.",
+          "විකේතකරණයයි."
+        ]
+      },
+      {
+        num: 2,
+        stem: "සන්නිවේදන අධ්‍යයනය ශාස්ත්‍රීය විෂයයක් ලෙස ආරම්භ කළ ලොව පළමු විශ්වවිද්‍යාලය වන්නේ,",
+        options: [
+          "ඔක්ස්ෆර්ඩ් ය.",
+          "ඉලිනොයි ය.",
+          "කේම්බ්‍රිජ් ය.",
+          "හාවර්ඩ් ය.",
+          "සෝබෝන් ය."
+        ]
+      },
+      {
+        num: 3,
+        stem: "ලංකාවේ පුවත්පත් ඉතිහාසයේ සන්ධිස්ථානයක් ලෙස සැලකෙන ‘ලංකාලෝකය’ ආරම්භ වන්නේ,",
+        options: [
+          "1802 දී ය.",
+          "1834 දී ය.",
+          "1860 දී ය.",
+          "1862 දී ය.",
+          "1866 දී ය."
+        ]
+      },
+      {
+        num: 4,
+        stem: "පහත වරණ අතුරෙන් යන්ත්‍ර සහායක පුද්ගලාන්තර සන්නිවේදනයට අයත් වන්නේ කුමක් ද?",
+        options: [
+          "ගුවන්විදුලිය",
+          "ශබ්ද විකාශන යන්ත්‍රය",
+          "රූපවාහිනිය",
+          "දුරකථනය",
+          "ප්‍රක්ෂේපණ යන්ත්‍රය"
+        ]
+      },
+      {
+        num: 5,
+        stem: "සන්නිවේදනය, අඛණ්ඩ ක්‍රියාවලියක් බව සන්නිවේදන ආකෘතිවල දී පැහැදිලි කරන ලද්දේ කවරෙක් ද?",
+        options: [
+          "හැරල්ඩ් ඩී. ලැස්වෙල්",
+          "ඇරිස්ටෝට්ල්",
+          "වොරන් වීවර්",
+          "ක්ලෝඩ් ෂැනන් හා වොරන් වීවර්",
+          "විල්බර් ශ්‍රාම් හා චාර්ල්ස් ඔස්ගුඩ්"
+        ]
+      },
+      {
+        num: 6,
+        stem: "කටහඬ, සංගීතය හා නිහඬතාව නිර්මාණාත්මකව යොදා ගන්නා ප්‍රධානතම මාධ්‍යය වන්නේ,",
+        options: [
+          "සිනමාවයි.",
+          "රූපවාහිනියයි.",
+          "ගුවන්විදුලියයි.",
+          "සමාජ මාධ්‍යයයි.",
+          "ශ්‍රව්‍ය -දෘශ්‍ය මාධ්‍යයයි."
+        ]
+      },
+      {
+        num: 7,
+        stem: "මාධ්‍ය ප්‍රතිපත්ති සකස් කිරීමේ දී වඩාත් වැදගත් අංගය වන්නේ,",
+        options: [
+          "රටෙහි පාලන රාමුවයි.",
+          "ආණ්ඩුක්‍රම ව්‍යවස්ථාවයි.",
+          "ජනමාධ්‍ය අමාත්‍යාංශයයි.",
+          "මානව හිමිකම් පිළිබඳ විශ්ව ප්‍රකාශනයයි.",
+          "මාධ්‍ය හිමිකාරිත්වයයි."
+        ]
+      },
+      {
+        num: 8,
+        stem: "ග්‍රාහකයා සක්‍රීය ලෙස අන්තර්ගතය ගොඩනැගීමට දායක වන මාධ්‍ය ක්ෂේත්‍රය තෝරන්න.",
+        options: [
+          "මුද්‍රිත මාධ්‍ය",
+          "චිත්‍රපට මාධ්‍ය",
+          "ගුවන්විදුලි මාධ්‍ය",
+          "රූපවාහිනි මාධ්‍ය",
+          "සමාජ මාධ්‍ය"
+        ]
+      },
+      {
+        num: 9,
+        stem: "සන්නිවේදන ක්‍රියාවලියේ මූලිකාංග පමණක් ඇතුළත් නොවන වරණය කුමක් ද?",
+        options: [
+          "නාලිකාව, පෙරහනු සහ සන්දර්භය",
+          "සන්නිවේදකයා, සන්දර්භය සහ බාධක",
+          "බලපෑම, අත්දැකීම් පසුතලය සහ නාලිකාව",
+          "සන්දර්භය, ආකේතකරණය සහ ප්‍රතිපෝෂණය",
+          "ආකේතකරණය, පණිවිඩය සහ අත්දැකීම් පසුතලය"
+        ]
+      },
+      {
+        num: 10,
+        stem: "ප්‍රවෘත්තියක නිර්මාණාත්මක භාෂා භාවිතයට වැඩිම ඉඩක් පවතින්නේ,",
+        options: [
+          "ආරම්භක ඡේදයේ දී ය.",
+          "ශීර්ෂ පාඨයේ දී ය.",
+          "මූලාශ්‍ර දැක්වීමේ දී ය.",
+          "සිදුවීම විස්තර කිරීමේ දී ය.",
+          "අවසාන ඡේදයේ දී ය."
+        ]
+      },
+      {
+        num: 11,
+        stem: "සන්නිවේදන ආකෘතියක දී තොරතුරු මූලාශ්‍රය පිළිබඳ සඳහන් කළේ කවුරුන් ද?",
+        options: [
+          "විල්බර් ශ්‍රාම්",
+          "ඇරිස්ටෝට්ල්",
+          "හැරල්ඩ් ඩී. ලැස්වෙල්",
+          "ඔස්ගුඩ් හා ශ්‍රාම්",
+          "ෂැනන් හා වීවර්"
+        ]
+      },
+      {
+        num: 12,
+        stem: "භාවිතයේ පහසුව, විශ්වාසය, ගරු කිරීම්, පොදු පිළිගැනීම් හා පොදු යහපත දක්නට ලැබෙන්නේ,",
+        options: [
+          "ජනසන්නිවේදනයේ ය.",
+          "සමාජ මාධ්‍ය සන්නිවේදනයේ ය.",
+          "විධිමත් සන්නිවේදනයේ ය.",
+          "මහජන සන්නිවේදනයේ ය.",
+          "සාම්ප්‍රදායික සන්නිවේදනයේ ය."
+        ]
+      },
+      {
+        num: 13,
+        stem: "වෙනස්වන සමාජ සංස්කෘතික තත්ත්වයන්ට හැඩගැසීම යනු,",
+        options: [
+          "සාක්ෂරතාවයයි.",
+          "සමාජානුයෝජනයයි.",
+          "සුපරීක්ෂණයයි.",
+          "ජනසංස්කෘතියයි.",
+          "අපසරණයයි."
+        ]
+      },
+      {
+        num: 14,
+        stem: "මාධ්‍ය බාධක උද්ගතවීමට මූලික වශයෙන් බලපාන්නේ,",
+        options: [
+          "ග්‍රාහක දුබලතා ය.",
+          "පාරිසරික දුබලතා ය.",
+          "සංඥා දුබලතා ය.",
+          "ශ්‍රවණ දුබලතා ය.",
+          "සන්නිවේදක දුබලතා ය."
+        ]
+      },
+      {
+        num: 15,
+        stem: "පුවත්පතක මතවාදය ඉදිරිපත් වන්නේ එහි,",
+        options: [
+          "දැන්වීම් මගිනි.",
+          "ප්‍රවෘත්ති මගිනි.",
+          "තීරු ලිපි මගිනි.",
+          "විශේෂාංග ලිපි මගිනි.",
+          "සංස්කාරක වැකිය මගිනි."
+        ]
+      },
+      {
+        num: 16,
+        stem: "විශාල ග්‍රාහක ක්ෂේත්‍ර සාපේක්ෂ වශයෙන් කුඩා ඉලක්ක කණ්ඩායම් ලෙස බෙදී යන්නේ,",
+        options: [
+          "මාධ්‍ය අභිසාරිතාවේ දී ය.",
+          "නිර්මහා පරිමාණකරණයේ දීය.",
+          "නිර්නියාමනයේ දී ය.",
+          "පරිභෝජ්‍යකරණයේ දී ය.",
+          "ස්වයං නිර්ණයේ දී ය."
+        ]
+      },
+      {
+        num: 17,
+        stem: "මූලික අංගයක් ලෙස සම්ප්‍රේෂකය ඇතුළත් වන්නේ,",
+        options: [
+          "ඇරිස්ටෝට්ල් ආකෘතියේ ය.",
+          "ලැස්වෙල් ආකෘතියේ ය.",
+          "ෂැනන් - වීවර් ආකෘතියේ ය.",
+          "ශ්‍රාම්-ඔස්ගුඩ් ආකෘතියේ ය.",
+          "HUB ආකෘතියේ ය."
+        ]
+      },
+      {
+        num: 18,
+        stem: "දරිද්‍රතාවට විසඳුමක් ලෙස ධනේශ්වර සාරධර්ම ව්‍යාප්ත කිරීමටත්, කොමියුනිස්ට්වාදයේ ව්‍යාප්තිය අවම කිරීමටත් යෝජනා කරන ලද්දේ,",
+        options: [
+          "නවීකරණ න්‍යාය මගිනි.",
+          "පරායත්ත න්‍යාය මගිනි.",
+          "යුනෙස්කෝ සංවිධානය මගිනි.",
+          "ඩඩ්ලි සියර්ස් විසිනි.",
+          "එවරට් එම්. රොජර්ස් විසිනි."
+        ]
+      },
+      {
+        num: 19,
+        stem: "''අදෘශ්‍යමාන පිරිසකට කිසියම් මාධ්‍යයකින් අමතන්නේ නම් එය ජනමාධ්‍ය වේ.” මෙම නිර්වචනය දැක්වෙන්නේ,",
+        options: [
+          "සුමංගල ශබ්දකෝෂයෙහි ය.",
+          "HUB ආකෘතියේ දී ය.",
+          "මැබ්‍රයිඩ් වාර්තාවෙහි ය.",
+          "ඔක්ස්ෆර්ඩ් ශබ්දකෝෂයෙහි ය.",
+          "එඩ්වඩ් සැපීර්ගේ නිර්වචනයෙහි ය."
+        ]
+      },
+      {
+        num: 20,
+        stem: "සන්නිවේදනය සහ සමාජ ව්‍යූහය අතර සම්බන්ධතා වැඩි දියුණු කිරීම සංවර්ධන සන්නිවේදනයේ දී වැදගත්වන බව පෙන්වා දෙන ලද්දේ කවුද?",
+        options: [
+          "ශ්‍රීනිවාස් මෙල්කොට්",
+          "සිල්වියෝ වයිස්බෝඩ්",
+          "ඩඩ්ලි සියර්ස්",
+          "එඩ්ගා ඕවන්ස්",
+          "එවරට් එම්. රොජර්ස්"
+        ]
+      },
+      {
+        num: 21,
+        stem: "අතීත ඥානය ස්මරණය හා සංරක්ෂණය සඳහා පුරාතන පඬිවරු භාවිත කළ සන්නිවේදන උපක්‍රමය වන්නේ,",
+        options: [
+          "සාරාංශකරණයයි.",
+          "කාණ්ඩ කරණයයි.",
+          "නිර්මාණ කරණයයි.",
+          "සිතුවම්කරණයයි.",
+          "සංශ්ලේෂණයයි."
+        ]
+      },
+      {
+        num: 22,
+        stem: "'ජාතික සංවර්ධනය’ යන්නෙන් මූලික වශයෙන් අදහස් කරනු ලැබුවේ,",
+        options: [
+          "දුප්පත්කම, අසමානතාව හා විරැකියාව අඩු කිරීමයි.",
+          "සමාජ, සංස්කෘතික, සදාචාරාත්මක හා ආර්ථික සංවර්ධනයයි.",
+          "මානසික, අධ්‍යාත්මික හා ද්‍රව්‍යමය අවශ්‍යතා තෘප්තිමත් කිරීමයි.",
+          "බටහිර විද්වතුන් පිළිගත් ඉහළ සිට පහළට වූ ධූරාවලිය ක්‍රියාත්මක කිරීමයි.",
+          "ඒක පුද්ගල ආදායම, ජාතික ආදායම හා ආර්ථික සුබසාධනයේ ධනාත්මක වර්ධනයයි."
+        ]
+      },
+      {
+        num: 23,
+        stem: "මාධ්‍ය නියාමනය පිළිබඳ කරුණු කිහිපයක් පහත දැක්වේ.",
+        statements: [
+          "A - ශාස්ත්‍රාලීය පර්යේෂකයන්ගේ සහභාගීත්වය",
+          "B - නීතිය මගින් ස්ථාපනය වීම",
+          "C - දේශපාලන බලපෑම්වලට හසුවීමේ හැකියාව"
+        ],
+        followup: "මෙම කරුණු අදාළ වන නියාමන ප්‍රවේශය වන්නේ,",
+        options: [
+          "ස්වයං නියාමනයයි.",
+          "ව්‍යවස්ථාපිත නියාමනයයි.",
+          "සහනියාමනයයි.",
+          "නිර්නියාමනයයි.",
+          "අභ්‍යන්තරික නියාමනයයි."
+        ]
+      },
+      {
+        num: 24,
+        stem: "පුද්ගල මනසක තැන්පත් වී ඇති සැකසුණු තොරතුරු කට්ටලය,",
+        options: [
+          "ඥාන ව්‍යුහයයි.",
+          "ස්වකේන්ද්‍රයයි.",
+          "මාධ්‍ය සාක්ෂරතාවයි.",
+          "චිත්තවේගී මානයයි.",
+          "සන්නිවේදන කුසලතායි."
+        ]
+      },
+      {
+        num: 25,
+        stem: "නිමල් සිය මාධ්‍ය අත්දැකීම් ඡායාරූප සමගින් ඩිජිටල් මාධ්‍ය අවකාශයක දිනපොතක් මෙන් ඇතුළත් කර තැබීමට තීරණය කළේ ය. මේ සඳහා වඩාත් සුදුසු මාදිලිය කුමක් ද?",
+        options: [
+          "වෙබ් අඩවියක් (Web site)",
+          "ගොනු විකාශයක් (Podcast)",
+          "බ්ලොග්ස් (Blogs)",
+          "බ්ලොග්ස් (Vlogs)",
+          "එක්ස්/ට්විටර් ගිණුමක් (X/twitter)"
+        ]
+      },
+      {
+        num: 26,
+        stem: "සමීක්ෂණයක් සඳහා රැස්කරගන්නා ලද දත්ත සංවිධානාත්මකව, ක්‍රමවත්ව විග්‍රහ කිරීමේ දී වඩාත් වැදගත් වන්නේ කුමක්ද?",
+        options: [
+          "විශ්ලේෂණය",
+          "සම්මුඛ සාකච්ඡාව",
+          "පර්යේෂණ ක්‍රමවේදය",
+          "නිගමන ඉදිරිපත් කිරීම",
+          "වගු, ප්‍රස්ථාර හා රූපසටහන් භාවිතය"
+        ]
+      },
+      {
+        num: 27,
+        stem: "විවිධ සංස්කෘතීන්ට අයත් ආකල්ප හා චර්යාත්මක රටා පිළිබඳ හැදෑරීම,",
+        options: [
+          "ජනප්‍රිය සංස්කෘතික අධ්‍යයනයයි.",
+          "අන්තර් සංස්කෘතික අධ්‍යයනයයි.",
+          "ගෝලීය සංස්කෘතික අධ්‍යයනයයි.",
+          "ජන සංස්කෘතික අධ්‍යයනයයි.",
+          "සාම්ප්‍රදායික සංස්කෘතික අධ්‍යයනයයි."
+        ]
+      },
+      {
+        num: 28,
+        stem: "පොත් ප්‍රකාශකයෙකු රජයේ පාසලක මාධ්‍ය දිනය වෙනුවෙන් අනුග්‍රාහකත්වය සපයා තිබුණි. මෙම අවස්ථාව නියෝජනය කරන මහජන සම්බන්ධතා වර්ගය කුමක් ද?",
+        options: [
+          "රාජ්‍ය මහජන සම්බන්ධතා",
+          "ආයතනික මහජන සම්බන්ධතා",
+          "වෘත්තීය මහජන සම්බන්ධතා",
+          "ව්‍යාපාර මහජන සම්බන්ධතා",
+          "මාධ්‍ය මහජන සම්බන්ධතා"
+        ]
+      },
+      {
+        num: 29,
+        stem: "ප්‍රතිභාව,",
+        options: [
+          "හැදෑරීමෙන් අත්පත් කරගන්නා කුසලතාවකි.",
+          "අන්‍යයන්ගේ අත්දැකීම් ඇසුරින් ගොඩනගන්නකි.",
+          "පෙරදිග රසවාදයේ දැක්වෙන උපතින්ම ලැබෙන ශක්තියකි.",
+          "මාධ්‍ය හා මාධ්‍ය තාක්ෂණය පිළිබඳ අවබෝධයකි.",
+          "ලියනාඩෝ ඩාවින්චි විසින් ඉදිරිපත් කරන ලද නිර්මාණශීලීත්වයේ මූලිකාංගයකි."
+        ]
+      },
+      {
+        num: 30,
+        stem: "පර්යේෂණයක දත්ත විශ්ලේෂණයේ දී සංඛ්‍යා දෙකක් අතර සහසම්බන්ධතාව දැක්වීම හඳුන්වන යෙදුම කුමක් ද?",
+        options: [
+          "මාතය (Mode)",
+          "මධ්‍යස්ථය (Median)",
+          "මධ්‍යන්‍යය (Mean)",
+          "ප්‍රතිශතය (Percentage)",
+          "අනුපාතය (Ratio)"
+        ]
+      },
+      {
+        num: 31,
+        stem: "මහජන සම්බන්ධතා හා දැන්වීම්කරණයේ ප්‍රධාන සමානකම වන්නේ,",
+        options: [
+          "අවිධිමත් සන්නිවේදනයක් වීමයි.",
+          "කළමනාකරණ කාර්යයක් වීමයි.",
+          "අලෙවිකරණ මාදිලියක් වීමයි.",
+          "පෙළඹවීම් ක්‍රියාවලියක් වීමයි.",
+          "පුද්ගලාන්තර සම්බන්ධතාවක් වීමයි."
+        ]
+      },
+      {
+        num: 32,
+        stem: "විචාරශීලී ග්‍රාහකයකු සතු ලක්ෂණයක් නොවන්නේ කුමක් ද?",
+        options: [
+          "නිසඟයෙන් ලැබෙන ශක්තිය",
+          "තොරතුරු මූලාශ්‍ර විමසා බැලීම",
+          "සංදේශ ඒ ආකාරයෙන් භාර නොගැනීම",
+          "මාධ්‍ය සාක්ෂරතාවයෙන් යුක්ත වීම",
+          "මාධ්‍ය මායාව තේරුම් ගැනීම"
+        ]
+      },
+      {
+        num: 33,
+        stem: "චිත්‍ර ශිල්පය, සාහිත්‍ය සහ සංගීතය යන ක්ෂේත්‍රවලට සම්බන්ධ නිර්මාණකරුවන් වන්නේ, පිළිවෙළින්",
+        options: [
+          "ඩාවින්චි, බීතෝවන් සහ ටෝල්ස්ටෝයි ය.",
+          "ටෝල්ස්ටෝයි, ශේක්ස්පියර් සහ බීතෝවන් ය.",
+          "බීතෝවන්, ඩාවින්චි සහ ශේක්ස්පියර් ය.",
+          "ශේක්ස්පියර්, ටෝල්ස්ටෝයි සහ ඩාවින්චි ය.",
+          "ඩාවින්චි, ශේක්ස්පියර් සහ බීතෝවන් ය."
+        ]
+      },
+      {
+        num: 34,
+        stem: "මාධ්‍ය ආයතනයක් වෙනුවෙන් ඔම්බුඩ්ස්මන්වරයෙක් පත්කර ගනු ලබන්නේ,",
+        options: [
+          "සහනියාමනයේ දී ය.",
+          "අභ්‍යන්තරික නියාමනයේ දීය.",
+          "නිර්නියාමනයේ දී ය.",
+          "ව්‍යවස්ථාපිත නියාමනයේ දීය.",
+          "ස්වයං නියාමනයේ දී ය."
+        ]
+      },
+      {
+        num: 35,
+        stem: "විද්‍යුත් මාධ්‍ය මගින් ග්‍රාහකයා වෙත තොරතුරු ඉදිරිපත් කිරීමේ ක්‍රියාවලිය මූලික වශයෙන්,",
+        options: [
+          "නියාමනය වූවකි.",
+          "නිර්මාණශීලි වූවකි.",
+          "ගවේෂණාත්මක වූවකි.",
+          "විචාරාත්මක වූවකි.",
+          "සම්ප්‍රේෂණාත්මක වූවකි."
+        ]
+      },
+      {
+        num: 36,
+        stem: "ජනමාධ්‍ය සංදේශයක් අවබෝධ කරගැනීම, පිළිගැනීම, ප්‍රතික්ෂේප කිරීම හෝ මතක තබාගැනීම සඳහා ග්‍රාහකයාට හැකියාව ලැබෙන්නේ,",
+        options: [
+          "නියාමකයන් නිසා ය.",
+          "දොරටුපාලකයන් නිසා ය.",
+          "පෙරහනු නිසා ය.",
+          "ප්‍රතිපෝෂණය නිසා ය.",
+          "මාධ්‍ය විස්තාරණය නිසා ය."
+        ]
+      },
+      {
+        num: 37,
+        stem: "'ප්‍රකාශන නිදහස’ පිළිබඳ සංකල්පය මුල්වරට විධිමත් ලෙස ඉදිරිපත් වූයේ,",
+        options: [
+          "මැක්බයිඩ් වාර්තාව මගිනි.",
+          "යුනෙස්කෝ සංවිධානය මගිනි.",
+          "පෙඩරල් සන්නිවේදන කොමිසම මගිනි.",
+          "මානව හිමිකම් පිළිබඳ විශ්ව ප්‍රකාශනය මගිනි.",
+          "සංවර්ධනය සඳහා සන්නිවේදනය පිළිබඳ රෝම සම්මුතිය මගිනි."
+        ]
+      },
+      {
+        num: 38,
+        stem: "විචාරශීලී පුද්ගලයෙක් බිහිවීමට මූලික වන්නේ,",
+        options: [
+          "අන්තර්වර්තී පුද්ගල සන්නිවේදනයයි.",
+          "අන්තර්පුද්ගල සන්නිවේදනයයි.",
+          "සමූහ සන්නිවේදනයයි.",
+          "මහජන සන්නිවේදනයයි.",
+          "ජනසන්නිවේදනයයි."
+        ]
+      },
+      {
+        num: 39,
+        stem: "කමල් රූපවාහිනී මාධ්‍යයේ ප්‍රවෘත්ති ප්‍රකාශය නරඹා තෝරාගත් තොරතුරක් තම පාසලේ මිතුරන්ට ඊට සමාන ලෙසින් ම ඉදිරිපත් කර පෙන්වී ය. මෙම සංසිද්ධිය විස්තර කෙරෙන සන්නිවේදන නිර්වචනය යෝජනා කරන ලද්දේ,",
+        options: [
+          "විල්බර් ශ්‍රාම් ය.",
+          "හැරල්ඩ් ඩී. ලැස්වෙල් ය.",
+          "ෂැනන් හා වීවර් ය.",
+          "චාර්ල්ස් එච්. කූලි ය.",
+          "විමල් දිසානායක ය."
+        ]
+      },
+      {
+        num: 40,
+        stem: "පහත සඳහන් ප්‍රකාශ සලකන්න.",
+        statements: [
+          "A - නොගැඹුරුය, සරලය, මහා පරිමාණිකව නිෂ්පාදනය වේ.",
+          "B - උත්තරීතර හා පූජනීය සංකේත පද්ධතියක් මත ගොඩනැගී තිබේ.",
+          "C - පුද්ගල අවශ්‍යතා මත තත්වාරෝපණය වෙමින් සමාජානුයෝජනයට උපකාරි වේ.",
+          "D - මානව සමාජ පරිණාමයේ ප්‍රතිඵලයක් ලෙස වර්තමානයේ පවතින නිර්මාණයකි.",
+          "E - උසස් මෙන් ම සදාචාරාත්මක වූ ද බුද්ධිමය වූ ද ශක්‍යතාවලින් සමන්විත ය."
+        ],
+        followup: "ඉහත ප්‍රකාශ නියෝජනය කරන සංස්කෘතික පද්ධති පිළිවෙලින් සඳහන් වන වරණය තෝරන්න.",
+        options: [
+          "ජනප්‍රිය, සාම්ප්‍රදායික, මාධ්‍ය, ගෝලීය, සම්භාව්‍ය",
+          "මාධ්‍ය, ජනප්‍රිය, සාම්ප්‍රදායික, ගෝලීය, සම්භාව්‍ය",
+          "ගෝලීය, සම්භාව්‍ය, ජනප්‍රිය, සාම්ප්‍රදායික, මාධ්‍ය",
+          "සම්භාව්‍ය, ජනප්‍රිය, සාම්ප්‍රදායික, මාධ්‍ය, ගෝලීය",
+          "සාම්ප්‍රදායික, මාධ්‍ය, ගෝලීය, සම්භාව්‍ය, ජනප්‍රිය"
+        ]
+      },
+      {
+        num: 41,
+        stem: "මහජන සම්බන්ධතා වඩාත් වැදගත් වන්නේ,",
+        options: [
+          "භාණ්ඩ හා සේවා ප්‍රවර්ධනය කාර්යක්ෂම කිරීමේ දී ය.",
+          "ආයතනයේ පිළිගැනීම පළුදු වන ආකාරයේ ක්‍රියාකාරකම් මැඩ පැවැත්වීමේ දී ය.",
+          "මාධ්‍ය සම්බන්ධතා ගොඩනගා ගැනීමේ දී හා වෘත්තීයභාවය වැඩිදියුණු කිරීමේ දී ය.",
+          "දක්ෂතා, අත්දැකීම් සහිත කාර්යක්ෂම වෘත්තිකයන් ආකර්ෂණය කර ගැනීමේ දී ය.",
+          "ගැටලු මැඩපවත්වා ගැනීමේ දී, හොඳ හිත දිනා ගැනීමේ දී මෙන් ම ප්‍රතිරූප නඩත්තු කිරීමේ දී ය."
+        ]
+      },
+      {
+        num: 42,
+        stem: "මාධ්‍ය සාක්ෂරතාව ලබා ගැනීමේ දී අවම වැදගත්කමක් හිමිවන්නේ,",
+        options: [
+          "සෞන්දර්යාත්මක තොරතුරුවලට ය.",
+          "ජනවාර්ගික තොරතුරුවලට ය.",
+          "චිත්තවේගී තොරතුරුවලට ය.",
+          "සංජානන තොරතුරුවලට ය.",
+          "සදාචාරාත්මක තොරතුරුවලට ය."
+        ]
+      },
+      {
+        num: 43,
+        stem: "තොරතුරු දැනගැනීමේ පනතෙහි මූලික අභිප්‍රාය වන්නේ,",
+        options: [
+          "රාජ්‍ය ආයතන සතු තොරතුරු මහජනයාට ලබාගැනීමට ඇති අයිතිය තහවුරු කර දීමයි.",
+          "ජනමාධ්‍ය මගින් බාධාවකින් තොරව තොරතුරු ලබාගැනීමට මහජනතාවට ඇති අයිතිය තහවුරු කිරීමයි.",
+          "ප්‍රකාශනයේ නිදහස තවදුරටත් තහවුරු කර තොරතුරුවලට ඇති අයිතිය බලගැන්වීමයි.",
+          "ජාතික ආරක්ෂාව සම්බන්ධයෙන් උද්ගත විය හැකි තත්ත්ව නියාමනයට අවශ්‍ය විධිවිධාන හඳුන්වා දීමයි.",
+          "කවර ආයතනයකින් හෝ බාධාවකින් තොරව තොරතුරු ලබා ගැනීමට ඇති අයිතිය බලාත්මක කිරීමයි."
+        ]
+      },
+      {
+        num: 44,
+        stem: "ශ්‍රව්‍ය-දෘශ්‍ය නිර්මාණයක ආරම්භයේ දී පසුබිම පිළිබඳ ප්‍රේක්ෂකයාට අවබෝධයක් ලබාදීමට භාවිත කරනු ලබන රූපය කුමක් ද?",
+        options: [
+          "මධ්‍යම දුර රූපය",
+          "දුර රූපය උඩුකුරු දැක්ම",
+          "සංස්ථාපන රූපය",
+          "දුර රූපය යටිකුරු දැක්ම",
+          "මධ්‍යම සමීප රූපය"
+        ]
+      },
+      {
+        num: 45,
+        stem: "බාධක වර්ගය සහ ඊට අදාළ විස්තරය නිවැරදිව ගැලපෙන වරණය තෝරන්න.",
+        table: {
+          headers: ["වරණය", "බාධක වර්ගය", "විස්තරය"],
+          rows: [
+            ["(1)", "පාරිසරික බාධක", "සමාජ, ආර්ථික, සංස්කෘතික හේතු නිසා හට ගනී."],
+            ["(2)", "මාධ්‍ය බාධක", "මාධ්‍ය අන්තර්ගතය හේතුකොට ගෙන ඇති වේ."],
+            ["(3)", "තාක්ෂණික බාධක", "මුල් කාලීන යුගවල දක්නට ලැබිණි."],
+            ["(4)", "අර්ථ බාධක", "සංදේශ අවබෝධය දුෂ්කර වීමෙන් උද්ගත වේ."],
+            ["(5)", "මානසික බාධක", "ඉන්ද්‍රිය ප්‍රත්‍යක්ෂය නිසා වර්ධනය වේ."]
+          ]
+        },
+        options: [
+          "වරණය (1) - පාරිසරික බාධක",
+          "වරණය (2) - මාධ්‍ය බාධක",
+          "වරණය (3) - තාක්ෂණික බාධක",
+          "වරණය (4) - අර්ථ බාධක",
+          "වරණය (5) - මානසික බාධක"
+        ]
+      },
+      {
+        num: 46,
+        stem: "2003 අංක 36 දරන බුද්ධිමය දේපළ පනතට අදාළ නොවන ප්‍රකාශය තෝරන්න.",
+        options: [
+          "බුද්ධිමය නිර්මාණ සඳහා ආරක්ෂාව සලසයි.",
+          "ප්‍රකාශන හිමිකම ආර්ථික හා සදාචාරාත්මක ලෙස දෙආකාර වේ.",
+          "මානව මනසේ නිර්මාණශීලීත්වය මගින් බිහිකරන සමස්තය අදාළ වේ.",
+          "ආර්ථික අයිතිවාසිකමේ මුල් අයිතිය කර්තෘත්වයේ ස්වාභාවය මත රඳා පවතී.",
+          "නිර්මාණයක් උපුටා දක්වා විවේචනය හෝ විචාරය කිරීමෙන් ප්‍රකාශන අයිතිය උල්ලංඝනය වේ."
+        ]
+      },
+      {
+        num: 47,
+        stem: "ස්ත්‍රීවාදී විචාරයට පටහැනි තත්ත්වයක් වන්නේ,",
+        options: [
+          "කාන්තාවන් ඒකාකෘති ලෙස නිරූපණය කරන බව පෙන්වා දීමයි.",
+          "ස්ත්‍රීත්වය පිළිබඳ වටිනාකම් බෙදා හැරීම උදෙසා මාධ්‍ය දායකත්වය ලබා දීමයි.",
+          "කාන්තාවන් ලිංගික භාණ්ඩ ලෙස හුවා දැක්වීමට එරෙහි වීමයි.",
+          "කාන්තා ගැටලු මාධ්‍ය මගින් විකෘති කිරීම පිළිබඳ සැලකිලිමත් වීමයි.",
+          "ස්ත්‍රීන්ගේ වටිනාකම් පිළිබඳ සැලකිලිමත් වීම ප්‍රතික්ෂේප කිරීමයි."
+        ]
+      },
+      {
+        num: 48,
+        stem: "සදොස් ප්‍රකාශය තෝරන්න.",
+        options: [
+          "දැන්වීම්කරණය කළමනාකරණ කාර්යයක් ඉටු කරයි.",
+          "ජනශ්‍රැතිය යනු පොදු ජනතාවගේ ඥානයයි.",
+          "ජනතා කේන්ද්‍රීය රැකවරණයට පුද්ගල කේන්ද්‍රීය රැකවරණය ඇතුළත් වේ.",
+          "ස්වීඩනය විසින් ප්‍රථමවරට තොරතුරු ලබාගැනීමේ නීති සම්මත කරන ලදී.",
+          "1946 දී එක්සත් ජාතීන් තොරතුරු අයිතිය පිළිබඳ යෝජනාව සම්මත කරන ලදී."
+        ]
+      },
+      {
+        num: 49,
+        stem: "සහභාගීත්ව ප්‍රජාතන්ත්‍රවාදය පිළිබඳ පහත ප්‍රකාශ සලකන්න.",
+        statements: [
+          "A - විද්‍යුත් තාක්ෂණය භාවිතය මගින් පුරවැසි දේශපාලන ක්‍රියාකාරීත්වය දියුණු කරයි.",
+          "B - ප්‍රජා සහභාගීත්වය වැඩි කරගැනීම සඳහා අතථ්‍ය දේශපාලන වේදිකා යොදාගත හැකිය."
+        ],
+        followup: "ඉහත ප්‍රකාශ අතුරෙන්",
+        options: [
+          "A පමණක් නිවැරදි ය.",
+          "B පමණක් නිවැරදි ය.",
+          "A මෙන් ම B ද වැරදි ය.",
+          "A මගින් B සනාථ කරයි.",
+          "B මගින් A සනාථ කරයි."
+        ]
+      },
+      {
+        num: 50,
+        stem: "පෞද්ගලික රෝහලකට ඇතුළත් කරන ලද රෝගියෙකුට ප්‍රථමාධාර ලබාදීම පමාවීම හේතුවෙන් මියගිය බව මාධ්‍ය වාර්තා කර තිබුණි. මේ සම්බන්ධයෙන් රෝහල් පරිපාලනය ගත් ක්‍රියාමාර්ග කීපයක් පහත දැක්වේ.",
+        table: {
+          headers: ["සංකේතය", "ක්‍රියාමාර්ගය"],
+          rows: [
+            ["A", "ජනමාධ්‍ය මගින් විමසන තොරතුරු දුරකථනය මගින් ක්ෂණිකව ලබාදීම"],
+            ["B", "මාධ්‍ය නිවේදනයක් නිකුත් කිරීම"],
+            ["C", "ජනමාධ්‍ය හමුවක් පවත්වා ප්‍රකාශයක් ලබාදීම"],
+            ["D", "‘සුව සරණ’ නමින් නොමිලේ එක්දින සෞඛ්‍ය කඳවුරක් පැවැත්වීම"]
+          ]
+        },
+        followup: "ඉහත ක්‍රියාමාර්ග සඳහා වගකීම පැවරිය හැකි නිලධාරීන් පිළිවෙලින් දැක්වෙන වරණය තෝරන්න.",
+        options: [
+          "මාධ්‍ය නිලධාරි, මහජන සම්බන්ධතා නිලධාරි, සිද්ධි කළමනාකරු, මාධ්‍ය ප්‍රකාශක",
+          "මහජන සම්බන්ධතා නිලධාරි, මාධ්‍ය නිලධාරි, මාධ්‍ය ප්‍රකාශක, සිද්ධි කළමනාකරු",
+          "මාධ්‍ය ප්‍රකාශක, මහජන සම්බන්ධතා නිලධාරි, මාධ්‍ය නිලධාරි, සිද්ධි කළමනාකරු",
+          "මාධ්‍ය නිලධාරි, මහජන සම්බන්ධතා නිලධාරි, මාධ්‍ය ප්‍රකාශක, සිද්ධි කළමනාකරු",
+          "සිද්ධි කළමනාකරු, මාධ්‍ය නිලධාරි, මාධ්‍ය ප්‍රකාශක, මහජන සම්බන්ධතා නිලධාරි"
+        ]
+      }
+    ];
+
+    // Constants & Persistence Key
+    const STORAGE_KEY = "al_2026_media_studies_mcq_v1";
+    const DEFAULT_SECONDS = 120 * 60; // 2 hours = 7200 seconds
+
+    // Application State
+    let state = {
+      currentIndex: 0,
+      answers: {}, // { [questionNumber]: 0..4 }
+      remainingSeconds: DEFAULT_SECONDS,
+      timerRunning: false,
+      submitted: false,
+      reviewFilter: "all"
+    };
+
+    let timerInterval = null;
+    let pendingModalAction = null;
+
+    // DOM Element References
+    const el = {
+      answeredCountBadge: document.getElementById("answeredCountBadge"),
+      progressBarFill: document.getElementById("progressBarFill"),
+      timerDisplay: document.getElementById("timerDisplay"),
+      timerToggleBtn: document.getElementById("timerToggleBtn"),
+      timerResetBtn: document.getElementById("timerResetBtn"),
+      statusBanner: document.getElementById("statusBanner"),
+      statusBannerText: document.getElementById("statusBannerText"),
+      statusBannerClose: document.getElementById("statusBannerClose"),
+      quizActiveView: document.getElementById("quizActiveView"),
+      reviewView: document.getElementById("reviewView"),
+      questionNavGrid: document.getElementById("questionNavGrid"),
+      saveIndicator: document.getElementById("saveIndicator"),
+      currentQBadge: document.getElementById("currentQBadge"),
+      currentQStatusTag: document.getElementById("currentQStatusTag"),
+      questionStem: document.getElementById("questionStem"),
+      questionStatements: document.getElementById("questionStatements"),
+      questionTableWrap: document.getElementById("questionTableWrap"),
+      questionFollowup: document.getElementById("questionFollowup"),
+      optionsContainer: document.getElementById("optionsContainer"),
+      clearSelectionBtn: document.getElementById("clearSelectionBtn"),
+      prevBtn: document.getElementById("prevBtn"),
+      nextBtn: document.getElementById("nextBtn"),
+      submitQuizBtn: document.getElementById("submitQuizBtn"),
+      backToQuizBtn: document.getElementById("backToQuizBtn"),
+      retakeQuizBtn: document.getElementById("retakeQuizBtn"),
+      summaryAnswered: document.getElementById("summaryAnswered"),
+      summaryUnanswered: document.getElementById("summaryUnanswered"),
+      summaryCompletionPct: document.getElementById("summaryCompletionPct"),
+      reviewListContainer: document.getElementById("reviewListContainer"),
+      confirmModal: document.getElementById("confirmModal"),
+      modalTitle: document.getElementById("modalTitle"),
+      modalMessage: document.getElementById("modalMessage"),
+      modalCancelBtn: document.getElementById("modalCancelBtn"),
+      modalConfirmBtn: document.getElementById("modalConfirmBtn")
+    };
+
+    // Load saved progress from localStorage safely
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (parsed && typeof parsed === "object") {
+          if (typeof parsed.currentIndex === "number" && parsed.currentIndex >= 0 && parsed.currentIndex < QUESTIONS.length) {
+            state.currentIndex = parsed.currentIndex;
+          }
+          if (parsed.answers && typeof parsed.answers === "object") {
+            state.answers = parsed.answers;
+          }
+          if (typeof parsed.remainingSeconds === "number" && parsed.remainingSeconds >= 0 && parsed.remainingSeconds <= DEFAULT_SECONDS) {
+            state.remainingSeconds = parsed.remainingSeconds;
+          }
+          // Do not auto-resume running timer until user clicks start, unless needed; keep clean
+          state.timerRunning = false;
+          state.submitted = Boolean(parsed.submitted);
+          if (["all", "answered", "unanswered"].includes(parsed.reviewFilter)) {
+            state.reviewFilter = parsed.reviewFilter;
+          }
+        }
+      } catch (err) {
+        console.warn("Failed to load saved quiz progress:", err);
+      }
+    }
+
+    // Save current progress to localStorage safely
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          currentIndex: state.currentIndex,
+          answers: state.answers,
+          remainingSeconds: state.remainingSeconds,
+          submitted: state.submitted,
+          reviewFilter: state.reviewFilter
+        }));
+        flashSaveIndicator();
+      } catch (err) {
+        console.warn("Failed to save quiz progress:", err);
+      }
+    }
+
+    let saveFlashTimeout = null;
+    function flashSaveIndicator() {
+      if (!el.saveIndicator) return;
+      el.saveIndicator.textContent = "සුරකින ලදී ✓";
+      clearTimeout(saveFlashTimeout);
+      saveFlashTimeout = setTimeout(() => {
+        el.saveIndicator.textContent = "ස්වයංක්‍රීයව සුරැකේ";
+      }, 1200);
+    }
+
+    // Show non-blocking banner notification
+    function showBanner(message, tone = "info") {
+      el.statusBanner.classList.remove(
+        "hidden",
+        "bg-indigo-50", "border-indigo-200", "text-indigo-900", "dark:bg-indigo-950/60", "dark:border-indigo-800", "dark:text-indigo-100",
+        "bg-amber-50", "border-amber-300", "text-amber-950", "dark:bg-amber-950/60", "dark:border-amber-800", "dark:text-amber-100",
+        "bg-emerald-50", "border-emerald-200", "text-emerald-900", "dark:bg-emerald-950/60", "dark:border-emerald-800", "dark:text-emerald-100"
+      );
+
+      if (tone === "warning") {
+        el.statusBanner.classList.add("bg-amber-50", "border-amber-300", "text-amber-950", "dark:bg-amber-950/60", "dark:border-amber-800", "dark:text-amber-100");
+      } else if (tone === "success") {
+        el.statusBanner.classList.add("bg-emerald-50", "border-emerald-200", "text-emerald-900", "dark:bg-emerald-950/60", "dark:border-emerald-800", "dark:text-emerald-100");
+      } else {
+        el.statusBanner.classList.add("bg-indigo-50", "border-indigo-200", "text-indigo-900", "dark:bg-indigo-950/60", "dark:border-indigo-800", "dark:text-indigo-100");
+      }
+
+      el.statusBannerText.textContent = message;
+    }
+
+    function hideBanner() {
+      el.statusBanner.classList.add("hidden");
+    }
+
+    // Modal helper (replaces browser alert/confirm)
+    function openConfirmModal(title, message, onConfirm) {
+      pendingModalAction = onConfirm;
+      el.modalTitle.textContent = title;
+      el.modalMessage.textContent = message;
+      el.confirmModal.classList.remove("hidden");
+      el.confirmModal.classList.add("flex");
+    }
+
+    function closeConfirmModal() {
+      pendingModalAction = null;
+      el.confirmModal.classList.add("hidden");
+      el.confirmModal.classList.remove("flex");
+    }
+
+    // Format seconds as MM:SS
+    function formatTime(totalSec) {
+      const safeSec = Math.max(0, Math.floor(totalSec));
+      const mins = Math.floor(safeSec / 60);
+      const secs = safeSec % 60;
+      return `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+    }
+
+    function updateTimerUI() {
+      el.timerDisplay.textContent = formatTime(state.remainingSeconds);
+      el.timerToggleBtn.textContent = state.timerRunning ? "විරාම" : "ආරම්භ";
+
+      if (state.remainingSeconds <= 300 && state.remainingSeconds > 0) {
+        el.timerDisplay.classList.remove("text-amber-900", "dark:text-amber-200");
+        el.timerDisplay.classList.add("text-rose-600", "dark:text-rose-400");
+      } else {
+        el.timerDisplay.classList.remove("text-rose-600", "dark:text-rose-400");
+        el.timerDisplay.classList.add("text-amber-900", "dark:text-amber-200");
+      }
+    }
+
+    function startTimer() {
+      if (state.timerRunning || state.remainingSeconds <= 0) return;
+      state.timerRunning = true;
+      updateTimerUI();
+
+      timerInterval = setInterval(() => {
+        if (state.remainingSeconds > 0) {
+          state.remainingSeconds -= 1;
+          updateTimerUI();
+
+          if (state.remainingSeconds % 10 === 0) {
+            saveState();
+          }
+
+          if (state.remainingSeconds === 300) {
+            showBanner("අවවාදයයි: විභාග කාලය අවසන් වීමට තවත් මිනිත්තු 5ක් පමණක් ඉතිරිව ඇත!", "warning");
+          }
+        } else {
+          stopTimer();
+          saveState();
+          showBanner("විභාග කාලය අවසන් විය! ඔබට දැන් ප්‍රශ්න පත්‍රය අවසන් කර සමාලෝචනය කළ හැකිය.", "warning");
+        }
+      }, 1000);
+    }
+
+    function stopTimer() {
+      state.timerRunning = false;
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+      updateTimerUI();
+    }
+
+    function resetTimer() {
+      stopTimer();
+      state.remainingSeconds = DEFAULT_SECONDS;
+      updateTimerUI();
+      saveState();
+      showBanner("කාල ගණකය මිනිත්තු 120:00 ලෙස යළි සකසන ලදී.", "info");
+    }
+
+    // Count answered questions
+    function getAnsweredCount() {
+      return QUESTIONS.reduce((acc, q) => {
+        return acc + (typeof state.answers[q.num] === "number" ? 1 : 0);
+      }, 0);
+    }
+
+    function updateHeaderProgress() {
+      const answered = getAnsweredCount();
+      const total = QUESTIONS.length;
+      const pct = Math.round((answered / total) * 100);
+      el.answeredCountBadge.textContent = `${answered} / ${total}`;
+      el.progressBarFill.style.width = `${pct}%`;
+    }
+
+    // Render 1–50 Question Navigator Grid
+    function renderNavigator() {
+      el.questionNavGrid.innerHTML = "";
+      QUESTIONS.forEach((q, idx) => {
+        const isCurrent = idx === state.currentIndex;
+        const isAnswered = typeof state.answers[q.num] === "number";
+
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.textContent = String(q.num);
+        btn.setAttribute("aria-label", `ප්‍රශ්නය ${q.num}${isAnswered ? " - පිළිතුරු දී ඇත" : " - පිළිතුරු දී නැත"}`);
+
+        let classes = "h-8 sm:h-9 rounded-lg text-xs font-bold tabular-nums transition cursor-pointer flex items-center justify-center border ";
+        if (isCurrent) {
+          classes += "bg-indigo-600 text-white border-indigo-700 ring-2 ring-indigo-500/40";
+        } else if (isAnswered) {
+          classes += "bg-emerald-100 dark:bg-emerald-900/55 text-emerald-900 dark:text-emerald-200 border-emerald-400 dark:border-emerald-700 hover:bg-emerald-200 dark:hover:bg-emerald-900/80";
+        } else {
+          classes += "bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:bg-slate-200 dark:hover:bg-slate-700";
+        }
+
+        btn.className = classes;
+        btn.addEventListener("click", () => {
+          goToQuestion(idx);
+        });
+        el.questionNavGrid.appendChild(btn);
+      });
+    }
+
+    // Render Single Question Card
+    function renderQuestion() {
+      const q = QUESTIONS[state.currentIndex];
+      const selectedIdx = state.answers[q.num];
+      const hasSelection = typeof selectedIdx === "number";
+
+      el.currentQBadge.textContent = `ප්‍රශ්නය ${q.num}`;
+      if (hasSelection) {
+        el.currentQStatusTag.textContent = `තෝරාගත් පිළිතුර: (${selectedIdx + 1})`;
+        el.currentQStatusTag.className = "text-xs font-semibold px-2.5 py-1 rounded-full bg-emerald-100 dark:bg-emerald-900/60 text-emerald-800 dark:text-emerald-200 border border-emerald-300 dark:border-emerald-700";
+      } else {
+        el.currentQStatusTag.textContent = "පිළිතුරු තෝරා නැත";
+        el.currentQStatusTag.className = "text-xs font-semibold px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300";
+      }
+
+      el.questionStem.textContent = `${q.num}. ${q.stem}`;
+
+      // Sub-statements (A, B, C...)
+      if (Array.isArray(q.statements) && q.statements.length > 0) {
+        el.questionStatements.classList.remove("hidden");
+        el.questionStatements.innerHTML = q.statements
+          .map(line => `<div class="font-medium">${escapeHtml(line)}</div>`)
+          .join("");
+      } else {
+        el.questionStatements.classList.add("hidden");
+        el.questionStatements.innerHTML = "";
+      }
+
+      // Table (Q45, Q50)
+      if (q.table && Array.isArray(q.table.headers) && Array.isArray(q.table.rows)) {
+        el.questionTableWrap.classList.remove("hidden");
+        const theadHtml = `<thead><tr class="bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 text-xs sm:text-sm">${
+          q.table.headers.map(h => `<th class="px-3.5 py-2.5 text-left font-bold border-b border-slate-200 dark:border-slate-700">${escapeHtml(h)}</th>`).join("")
+        }</tr></thead>`;
+        const tbodyHtml = `<tbody class="divide-y divide-slate-200 dark:divide-slate-700/80 text-xs sm:text-sm text-slate-700 dark:text-slate-300">${
+          q.table.rows.map(row => `<tr class="odd:bg-white even:bg-slate-50/70 dark:odd:bg-slate-900 dark:even:bg-slate-800/40">${
+            row.map((cell, cIdx) => `<td class="px-3.5 py-2.5 ${cIdx === 0 ? "font-bold text-slate-900 dark:text-white whitespace-nowrap" : ""}">${escapeHtml(cell)}</td>`).join("")
+          }</tr>`).join("")
+        }</tbody>`;
+        el.questionTableWrap.innerHTML = `<table class="w-full border-collapse">${theadHtml}${tbodyHtml}</table>`;
+      } else {
+        el.questionTableWrap.classList.add("hidden");
+        el.questionTableWrap.innerHTML = "";
+      }
+
+      // Follow-up text
+      if (q.followup) {
+        el.questionFollowup.classList.remove("hidden");
+        el.questionFollowup.textContent = q.followup;
+      } else {
+        el.questionFollowup.classList.add("hidden");
+        el.questionFollowup.textContent = "";
+      }
+
+      // 5 Options (1) to (5)
+      el.optionsContainer.innerHTML = "";
+      q.options.forEach((optText, optIdx) => {
+        const isSelected = selectedIdx === optIdx;
+        const optionNum = optIdx + 1;
+
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.setAttribute("role", "radio");
+        btn.setAttribute("aria-checked", String(isSelected));
+
+        let cardClass = "option-card w-full text-left flex items-start gap-3.5 p-3.5 sm:p-4 rounded-xl border cursor-pointer ";
+        if (isSelected) {
+          cardClass += "bg-indigo-50/90 dark:bg-indigo-950/60 border-indigo-600 dark:border-indigo-400 ring-2 ring-indigo-500/25";
+        } else {
+          cardClass += "bg-white dark:bg-slate-900/70 border-slate-200 dark:border-slate-700/90 hover:border-indigo-300 dark:hover:border-indigo-700 hover:bg-slate-50 dark:hover:bg-slate-800/60";
+        }
+
+        btn.className = cardClass;
+        btn.innerHTML = `
+          <span class="mt-0.5 inline-flex items-center justify-center w-7 h-7 rounded-lg text-sm font-bold shrink-0 tabular-nums ${
+            isSelected
+              ? "bg-indigo-600 text-white"
+              : "bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-300 dark:border-slate-600"
+          }">
+            ${optionNum}
+          </span>
+          <span class="text-sm sm:text-base leading-relaxed font-medium ${
+            isSelected ? "text-indigo-950 dark:text-indigo-100" : "text-slate-800 dark:text-slate-200"
+          }">
+            ${escapeHtml(optText)}
+          </span>
+        `;
+
+        btn.addEventListener("click", () => {
+          selectOption(q.num, optIdx);
+        });
+
+        el.optionsContainer.appendChild(btn);
+      });
+
+      // Toolbar states
+      el.clearSelectionBtn.disabled = !hasSelection;
+      el.prevBtn.disabled = state.currentIndex === 0;
+      el.nextBtn.disabled = state.currentIndex === QUESTIONS.length - 1;
+    }
+
+    function selectOption(questionNum, optIdx) {
+      state.answers[questionNum] = optIdx;
+      saveState();
+      updateHeaderProgress();
+      renderNavigator();
+      renderQuestion();
+    }
+
+    function clearCurrentSelection() {
+      const q = QUESTIONS[state.currentIndex];
+      if (typeof state.answers[q.num] === "number") {
+        delete state.answers[q.num];
+        saveState();
+        updateHeaderProgress();
+        renderNavigator();
+        renderQuestion();
+      }
+    }
+
+    function goToQuestion(idx) {
+      if (idx < 0 || idx >= QUESTIONS.length) return;
+      state.currentIndex = idx;
+      saveState();
+      renderNavigator();
+      renderQuestion();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    // Switch between Active Quiz View and Submission Review View
+    function showReviewView() {
+      state.submitted = true;
+      stopTimer();
+      saveState();
+
+      el.quizActiveView.classList.add("hidden");
+      el.reviewView.classList.remove("hidden");
+
+      const answered = getAnsweredCount();
+      const total = QUESTIONS.length;
+      const unanswered = total - answered;
+      const completionPct = Math.round((answered / total) * 100);
+
+      el.summaryAnswered.textContent = String(answered);
+      el.summaryUnanswered.textContent = String(unanswered);
+      el.summaryCompletionPct.textContent = `${completionPct}%`;
+
+      updateFilterButtonsUI();
+      renderReviewList();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function showQuizView() {
+      state.submitted = false;
+      saveState();
+      el.reviewView.classList.add("hidden");
+      el.quizActiveView.classList.remove("hidden");
+      updateHeaderProgress();
+      renderNavigator();
+      renderQuestion();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function updateFilterButtonsUI() {
+      document.querySelectorAll(".review-filter-btn").forEach(btn => {
+        const f = btn.getAttribute("data-filter");
+        if (f === state.reviewFilter) {
+          btn.className = "review-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-xs cursor-pointer";
+        } else {
+          btn.className = "review-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white cursor-pointer";
+        }
+      });
+    }
+
+    function renderReviewList() {
+      el.reviewListContainer.innerHTML = "";
+
+      const filtered = QUESTIONS.filter(q => {
+        const isAns = typeof state.answers[q.num] === "number";
+        if (state.reviewFilter === "answered") return isAns;
+        if (state.reviewFilter === "unanswered") return !isAns;
+        return true;
+      });
+
+      if (filtered.length === 0) {
+        el.reviewListContainer.innerHTML = `
+          <div class="rounded-xl border border-slate-200 dark:border-slate-800 p-6 text-center text-sm text-slate-500 dark:text-slate-400">
+            මෙම පෙරහන යටතේ ප්‍රශ්න කිසිවක් නොමැත.
+          </div>
+        `;
+        return;
+      }
+
+      filtered.forEach((q, listIdx) => {
+        const origIdx = QUESTIONS.findIndex(item => item.num === q.num);
+        const selIdx = state.answers[q.num];
+        const isAns = typeof selIdx === "number";
+
+        const card = document.createElement("div");
+        card.className = `rounded-2xl border p-4 sm:p-5 transition ${
+          isAns
+            ? "bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800"
+            : "bg-rose-50/40 dark:bg-rose-950/20 border-rose-200/80 dark:border-rose-900/60"
+        }`;
+
+        const badgeHtml = isAns
+          ? `<span class="text-xs font-bold px-2.5 py-1 rounded-full bg-emerald-100 dark:bg-emerald-900/60 text-emerald-800 dark:text-emerald-200">
+               තෝරාගත් පිළිතුර: (${selIdx + 1})
+             </span>`
+          : `<span class="text-xs font-bold px-2.5 py-1 rounded-full bg-rose-100 dark:bg-rose-900/60 text-rose-800 dark:text-rose-200">
+               පිළිතුරු තෝරා නැත
+             </span>`;
+
+        const optionsPreviewHtml = q.options.map((optText, idx) => {
+          const chosen = isAns && selIdx === idx;
+          return `
+            <div class="flex items-start gap-2.5 px-3 py-2 rounded-lg text-xs sm:text-sm ${
+              chosen
+                ? "bg-indigo-50 dark:bg-indigo-950/70 border border-indigo-300 dark:border-indigo-700 font-semibold text-indigo-950 dark:text-indigo-100"
+                : "text-slate-600 dark:text-slate-400"
+            }">
+              <span class="font-bold tabular-nums shrink-0">(${idx + 1})</span>
+              <span class="leading-relaxed">${escapeHtml(optText)}</span>
+              ${chosen ? `<span class="ml-auto text-[11px] font-bold px-2 py-0.5 rounded bg-indigo-600 text-white shrink-0">තෝරාගත්</span>` : ""}
+            </div>
+          `;
+        }).join("");
+
+        card.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+            <span class="text-sm font-bold text-indigo-700 dark:text-indigo-300">ප්‍රශ්නය ${q.num}</span>
+            <div class="flex items-center gap-2">
+              ${badgeHtml}
+              <button type="button" data-jump-idx="${origIdx}" class="jump-to-q-btn text-xs font-semibold px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition cursor-pointer">
+                ප්‍රශ්නයට යන්න
+              </button>
+            </div>
+          </div>
+          <p class="text-sm sm:text-base font-semibold text-slate-900 dark:text-white leading-relaxed mb-2">
+            ${escapeHtml(q.stem)}
+          </p>
+          ${Array.isArray(q.statements) ? `
+            <div class="mb-2.5 pl-3 border-l-2 border-slate-300 dark:border-slate-700 text-xs sm:text-sm text-slate-700 dark:text-slate-300 space-y-1">
+              ${q.statements.map(s => `<div>${escapeHtml(s)}</div>`).join("")}
+            </div>
+          ` : ""}
+          ${q.followup ? `<p class="text-xs sm:text-sm font-semibold text-slate-800 dark:text-slate-200 mb-2.5">${escapeHtml(q.followup)}</p>` : ""}
+          <div class="space-y-1.5 mt-3">
+            ${optionsPreviewHtml}
+          </div>
+        `;
+
+        const jumpBtn = card.querySelector(".jump-to-q-btn");
+        if (jumpBtn) {
+          jumpBtn.addEventListener("click", () => {
+            state.submitted = false;
+            state.currentIndex = origIdx;
+            saveState();
+            el.reviewView.classList.add("hidden");
+            el.quizActiveView.classList.remove("hidden");
+            updateHeaderProgress();
+            renderNavigator();
+            renderQuestion();
+            window.scrollTo({ top: 0, behavior: "smooth" });
+          });
+        }
+
+        el.reviewListContainer.appendChild(card);
+      });
+    }
+
+    function retakeQuiz() {
+      stopTimer();
+      state = {
+        currentIndex: 0,
+        answers: {},
+        remainingSeconds: DEFAULT_SECONDS,
+        timerRunning: false,
+        submitted: false,
+        reviewFilter: "all"
+      };
+      saveState();
+      el.reviewView.classList.add("hidden");
+      el.quizActiveView.classList.remove("hidden");
+      updateTimerUI();
+      updateHeaderProgress();
+      renderNavigator();
+      renderQuestion();
+      showBanner("ප්‍රශ්න පත්‍රය මුල සිට නැවත ආරම්භ කරන ලදී.", "success");
+    }
+
+    // HTML escape helper
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
+    // Bind UI Events
+    function bindEvents() {
+      el.timerToggleBtn.addEventListener("click", () => {
+        if (state.timerRunning) {
+          stopTimer();
+        } else {
+          startTimer();
+        }
+      });
+
+      el.timerResetBtn.addEventListener("click", resetTimer);
+
+      el.statusBannerClose.addEventListener("click", hideBanner);
+
+      el.clearSelectionBtn.addEventListener("click", clearCurrentSelection);
+
+      el.prevBtn.addEventListener("click", () => {
+        if (state.currentIndex > 0) {
+          goToQuestion(state.currentIndex - 1);
+        }
+      });
+
+      el.nextBtn.addEventListener("click", () => {
+        if (state.currentIndex < QUESTIONS.length - 1) {
+          goToQuestion(state.currentIndex + 1);
+        }
+      });
+
+      el.submitQuizBtn.addEventListener("click", () => {
+        const answered = getAnsweredCount();
+        const unanswered = QUESTIONS.length - answered;
+        const msg = unanswered > 0
+          ? `ඔබ තවමත් ප්‍රශ්න ${unanswered}කට පිළිතුරු සපයා නැත (පිළිතුරු දී ඇත්තේ ${answered} / 50). ප්‍රශ්න පත්‍රය අවසන් කර සමාලෝචනයට යාමට අවශ්‍ය ද?`
+          : `ඔබ සියලුම ප්‍රශ්න 50ටම පිළිතුරු සපයා ඇත. ප්‍රශ්න පත්‍රය අවසන් කර සමාලෝචනයට යාමට අවශ්‍ය ද?`;
+
+        openConfirmModal("ප්‍රශ්න පත්‍රය අවසන් කිරීම තහවුරු කරන්න", msg, () => {
+          showReviewView();
+        });
+      });
+
+      el.backToQuizBtn.addEventListener("click", showQuizView);
+
+      el.retakeQuizBtn.addEventListener("click", () => {
+        openConfirmModal(
+          "නැවත ආරම්භ කිරීම තහවුරු කරන්න",
+          "මෙය ඔබ දැනට තෝරාගෙන ඇති සියලුම පිළිතුරු මකා දමා ප්‍රශ්න 1 සිට මුල සිට ආරම්භ කරයි. ඉදිරියට යාමට අවශ්‍ය ද?",
+          () => retakeQuiz()
+        );
+      });
+
+      document.querySelectorAll(".review-filter-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.reviewFilter = btn.getAttribute("data-filter") || "all";
+          saveState();
+          updateFilterButtonsUI();
+          renderReviewList();
+        });
+      });
+
+      el.modalCancelBtn.addEventListener("click", closeConfirmModal);
+      el.modalConfirmBtn.addEventListener("click", () => {
+        const action = pendingModalAction;
+        closeConfirmModal();
+        if (typeof action === "function") action();
+      });
+      el.confirmModal.addEventListener("click", (e) => {
+        if (e.target === el.confirmModal) closeConfirmModal();
+      });
+
+      // Keyboard navigation: 1-5 to select option, ArrowLeft/ArrowRight to move
+      document.addEventListener("keydown", (e) => {
+        if (state.submitted) return;
+        if (!el.confirmModal.classList.contains("hidden")) {
+          if (e.key === "Escape") closeConfirmModal();
+          return;
+        }
+        const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : "";
+        if (tag === "input" || tag === "textarea" || tag === "select") return;
+
+        const q = QUESTIONS[state.currentIndex];
+        if (["1", "2", "3", "4", "5"].includes(e.key)) {
+          const optIndex = Number(e.key) - 1;
+          if (optIndex >= 0 && optIndex < q.options.length) {
+            selectOption(q.num, optIndex);
+          }
+        } else if (e.key === "ArrowLeft") {
+          if (state.currentIndex > 0) goToQuestion(state.currentIndex - 1);
+        } else if (e.key === "ArrowRight") {
+          if (state.currentIndex < QUESTIONS.length - 1) goToQuestion(state.currentIndex + 1);
+        }
+      });
+    }
+
+    // Initialize Application
+    function init() {
+      loadState();
+      bindEvents();
+      updateTimerUI();
+      updateHeaderProgress();
+      renderNavigator();
+      renderQuestion();
+
+      if (state.submitted) {
+        showReviewView();
+      }
+    }
+
+    init();
+  </script>
+</body>
+</html>
